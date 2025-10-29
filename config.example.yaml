@@ -1,0 +1,141 @@
+# mcp-semantic-search Configuration Example
+# Copy this file to config.yaml and adjust for your environment
+
+# Database Configuration
+database:
+  # Path to SQLite call graph database
+  callgraph_db: "C:/Users/nicolasv/Bricklead_Encheres/.callgraph.db"
+
+  # Path to ChromaDB storage
+  chroma_db_path: "./.chroma_db"
+
+# Indexing Configuration
+indexing:
+  # Modules to index (leave empty for all)
+  modules_filter:
+    - "open-auction-base"
+    - "vpauto"
+    # Add more custom modules here
+
+  # Priority calculation
+  priority:
+    # Minimum number of callers for "hot" methods
+    min_callers: 2
+
+    # Include controllers in priority symbols
+    include_controllers: true
+
+    # Include services in priority symbols
+    include_services: true
+
+    # Minimum criticality score to index
+    min_score: 20
+
+  # Documentation generation
+  documentation:
+    # Strategy: "claude", "template", or "hybrid"
+    strategy: "hybrid"
+
+    # Use Claude API for high-criticality symbols (requires API key)
+    use_claude_api: false
+
+    # Criticality threshold for Claude API (if hybrid)
+    claude_threshold: 80
+
+    # Batch size for Claude API calls
+    batch_size: 50
+
+  # Chunking
+  chunking:
+    # Maximum characters per chunk
+    max_chunk_size: 4000
+
+    # Chunk types to generate
+    types:
+      - "summary"
+      - "business_logic"
+      - "technical_impl"
+      - "source_code"
+      - "relationships"
+      - "usage_examples"
+
+# Embeddings Configuration
+embeddings:
+  # Code embeddings
+  code:
+    # Model: "microsoft/graphcodebert-base", "microsoft/codebert-base", "microsoft/unixcoder-base"
+    model: "microsoft/graphcodebert-base"
+
+    # Device: "cpu" or "cuda" (if GPU available)
+    device: "cpu"
+
+    # Batch size for embedding
+    batch_size: 32
+
+    # Max tokens per code chunk
+    max_tokens: 512
+
+  # Documentation embeddings
+  documentation:
+    # Model: "all-mpnet-base-v2", "all-MiniLM-L6-v2"
+    model: "all-mpnet-base-v2"
+
+    # Device: "cpu" or "cuda"
+    device: "cpu"
+
+    # Batch size
+    batch_size: 64
+
+  # Relationship embeddings (uses same as documentation)
+  relationships:
+    model: "all-mpnet-base-v2"
+    device: "cpu"
+    batch_size: 64
+
+# Search Configuration
+search:
+  # Default number of results
+  default_results: 10
+
+  # Enable reranking for better results (slower)
+  enable_reranking: false
+
+  # Reranking model (if enabled)
+  reranking_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+  # Intent detection
+  intent_detection:
+    enabled: true
+    default_intent: "auto"  # "auto", "code_search", "concept", "hybrid"
+
+  # Filters
+  filters:
+    # Only search in custom modules
+    custom_modules_only: true
+
+    # Exclude generated code
+    exclude_generated: true
+
+# API Keys (optional)
+api_keys:
+  # Anthropic API key for Claude (if using documentation generation)
+  # Get from: https://console.anthropic.com/
+  anthropic: ""  # Leave empty if not using
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "mcp-semantic-search.log"
+  console: true
+
+# Performance
+performance:
+  # Cache embeddings to disk
+  cache_embeddings: true
+  cache_path: "./.embedding_cache"
+
+  # Number of worker threads
+  num_workers: 4
+
+  # Memory limit (MB) for batch processing
+  memory_limit: 4096
