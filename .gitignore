@@ -1,70 +1,49 @@
+# Dossiers locaux et demos
+demos/
+local/
+
+# Configuration MCP (contient cles API)
+.mcp.json
+
+# Claude Code
+.claude/
+
+# ChromaDB (base vectorielle - regenerable)
+.chroma_db/
+
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
-# Virtual environments
 venv/
-env/
+.venv/
 ENV/
-.venv
+env/
+*.egg-info/
+dist/
+build/
 
 # IDE
-.vscode/
+*.iml
 .idea/
-*.swp
-*.swo
-*~
+.vscode/
+.DS_Store
 
-# ChromaDB
-.chroma_db/
-.chroma_db_test/
+# Base de donnees
+*.db
+*.sqlite
+*.sqlite3
 
-# Embeddings cache
-.embedding_cache/
-
-# Configuration
-config.yaml
+# Environnement
 .env
+.env.local
 
 # Logs
 *.log
-logs/
 
-# Models cache (transformers)
-.cache/
-models/
-
-# Temporary files
-.tmp/
-tmp/
+# Temp
 *.tmp
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Documentation builds
-docs/_build/
+*.bak
+*.swp
+*~

@@ -1,4 +1,4 @@
-# MCP Semantic Search
+pour# MCP Semantic Search
 
 Serveur MCP pour la recherche sémantique dans le code avec RAG (Retrieval-Augmented Generation).
 
@@ -12,8 +12,10 @@ Serveur MCP pour la recherche sémantique dans le code avec RAG (Retrieval-Augme
 - 📚 **Documentation automatique** : Génération de documentation enrichie pour les symbols
 - 🧠 **Multi-embeddings** : Utilise des modèles différents pour le code et la documentation
 - 📊 **Analyse de call graph** : Impact analysis et navigation dans les dépendances
+- 🎯 **Criticité transitive** : Scoring intelligent des entités basé sur returns/arguments (échelle 1-1000)
+- 📈 **Criticité des méthodes** : Bonus entités critiques pour prioriser la documentation
 - ⚡ **100% local et gratuit** : Pas de coûts API, tout tourne en local
-- 🎯 **Chunking intelligent** : Séparation optimale code/doc/relations
+- 🔧 **Chunking intelligent** : Séparation optimale code/doc/relations
 
 ## Architecture
 
@@ -215,16 +217,64 @@ Statistiques sur l'index.
 - Taille des collections
 - Date dernière indexation
 
+## Accès aux Données
+
+La base de données `.callgraph.db` est accessible via le **serveur MCP SQLite** configuré dans `.mcp.json` :
+
+```json
+{
+  "mcpServers": {
+    "sqlite_db": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "C:\\Users\\nicolasv\\Bricklead_Encheres\\.callgraph.db"
+      ]
+    }
+  }
+}
+```
+
+### Module Python pour l'Accès
+
+Le module `mcp_sqlite_accessor.py` fournit des requêtes SQL prêtes à l'emploi :
+
+```python
+from mcp_semantic_search.mcp_sqlite_accessor import MCPSQLiteAccessor
+
+accessor = MCPSQLiteAccessor()
+
+# Récupérer les controllers
+query = accessor.get_controllers_query()
+# Utiliser avec: mcp__sqlite_db__read_query(query=query)
+
+# Récupérer les méthodes hot (≥2 appelants)
+query = accessor.get_hot_methods_query(min_callers=2)
+
+# Récupérer le call graph
+query = accessor.get_callers_query(symbol_id=27074)
+```
+
+**Voir** : [`docs/HOWTO_MCP_SQLITE.md`](docs/HOWTO_MCP_SQLITE.md) pour le guide complet
+
 ## Documentation Détaillée
 
 Voir le dossier `docs/` pour la documentation complète :
 
+### Guides Pratiques
+- [`docs/HOWTO_MCP_SQLITE.md`](docs/HOWTO_MCP_SQLITE.md) : **Guide pratique d'accès aux symbols**
+- [`docs/WORKFLOW.md`](docs/WORKFLOW.md) : **Workflow et bonnes pratiques de développement**
+- [`docs/TRANSITIVE_CRITICALITY.md`](docs/TRANSITIVE_CRITICALITY.md) : **Guide de criticité transitive des entités (scores 1-1000)**
+- [`docs/METHOD_CRITICALITY.md`](docs/METHOD_CRITICALITY.md) : **Guide de criticité des méthodes avec bonus entités**
+
+### Stratégies et Concepts
+- [`docs/ENTITY_STRATEGY.md`](docs/ENTITY_STRATEGY.md) : Stratégie de traitement des entités générées
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) : Architecture détaillée
 - [`docs/RAG_CONCEPTS.md`](docs/RAG_CONCEPTS.md) : Concepts RAG et embeddings
 - [`docs/CHUNKING_STRATEGY.md`](docs/CHUNKING_STRATEGY.md) : Stratégie de chunking
 - [`docs/INDEXING_ORDER.md`](docs/INDEXING_ORDER.md) : Ordre de traitement optimal
-- [`docs/API.md`](docs/API.md) : Référence API complète
-- [`docs/EXAMPLES.md`](docs/EXAMPLES.md) : Exemples d'utilisation
+- [`docs/EMBEDDINGS.md`](docs/EMBEDDINGS.md) : Embeddings spécialisés
 
 ## Performances
 
